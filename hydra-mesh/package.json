@@ -1,0 +1,15 @@
+{
+  "name": "hydra-mesh",
+  "private": true,
+  "version": "1.0.0",
+  "description": "HYDRA MESH — Self-Healing Adaptive Micro-Irrigation Intelligence Simulation",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.3.2"
+  }
+}

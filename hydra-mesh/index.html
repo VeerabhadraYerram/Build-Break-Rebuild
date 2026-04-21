@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HYDRA MESH — Self-Healing Adaptive Irrigation Intelligence</title>
+  <meta name="description" content="Production-grade digital twin of an adaptive irrigation system with self-healing mesh routing, predictive AI, and real-time field visualization.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ═══ HEADER ═══ -->
+    <header id="header">
+      <div class="hdr-left">
+        <div class="logo">
+          <svg viewBox="0 0 28 28" width="22" height="22" class="logo-svg">
+            <defs><linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00e5ff"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient></defs>
+            <circle cx="14" cy="5" r="2.5" fill="url(#lg)"/><circle cx="5" cy="14" r="2.5" fill="url(#lg)"/><circle cx="23" cy="14" r="2.5" fill="url(#lg)"/>
+            <circle cx="5" cy="23" r="2.5" fill="url(#lg)"/><circle cx="14" cy="23" r="2.5" fill="url(#lg)"/><circle cx="23" cy="23" r="2.5" fill="url(#lg)"/>
+            <line x1="14" y1="5" x2="5" y2="14" stroke="url(#lg)" stroke-width="1" opacity=".5"/>
+            <line x1="14" y1="5" x2="23" y2="14" stroke="url(#lg)" stroke-width="1" opacity=".5"/>
+            <line x1="5" y1="14" x2="23" y2="14" stroke="url(#lg)" stroke-width="1" opacity=".5"/>
+            <line x1="5" y1="14" x2="5" y2="23" stroke="url(#lg)" stroke-width="1" opacity=".5"/>
+            <line x1="23" y1="14" x2="23" y2="23" stroke="url(#lg)" stroke-width="1" opacity=".5"/>
+            <line x1="5" y1="23" x2="14" y2="23" stroke="url(#lg)" stroke-width="1" opacity=".5"/>
+            <line x1="14" y1="23" x2="23" y2="23" stroke="url(#lg)" stroke-width="1" opacity=".5"/>
+          </svg>
+          <div class="logo-text">
+            <span class="logo-title">HYDRA MESH</span>
+            <span class="logo-sub">Self-Healing Adaptive Irrigation Intelligence</span>
+          </div>
+        </div>
+        <div class="view-select">
+          <span>🗺️ Field View</span>
+          <span class="caret">▾</span>
+        </div>
+      </div>
+      <div class="hdr-right">
+        <div class="sys-badge" id="sysBadge"><span class="badge-dot"></span>SYSTEM ACTIVE</div>
+        <div class="hdr-clock mono" id="headerClock">00:00:00</div>
+        <div class="hdr-temp" id="headerTemp">🌡 32°C</div>
+      </div>
+    </header>
+
+    <!-- ═══ MAIN ═══ -->
+    <main id="main">
+
+      <!-- LEFT PANEL -->
+      <aside class="panel panel-left" id="panelLeft">
+        <section class="card" id="topoCard">
+          <div class="card-hdr"><h3>NETWORK TOPOLOGIES</h3><span class="help-icon">?</span></div>
+          <div class="topo-list" id="topoList"></div>
+          <button class="import-btn" id="importBtn">+ Import Custom Topology</button>
+        </section>
+        <section class="card" id="envCard">
+          <div class="card-hdr"><h3>ENVIRONMENT</h3><span class="badge-live">LIVE</span></div>
+          <div class="env-grid" id="envGrid">
+            <div class="env-row"><span class="env-label">Temperature</span><span class="env-val mono" id="envTemp">32 °C</span></div>
+            <div class="env-row"><span class="env-label">Humidity</span><span class="env-val mono" id="envHum">45 %</span></div>
+            <div class="env-row"><span class="env-label">Wind Speed</span><span class="env-val mono" id="envWind">8 km/h</span></div>
+            <div class="env-row"><span class="env-label">Rain Forecast</span><span class="env-val"><span class="rain-icon">🌧</span> <span class="mono" id="envRain">20% (2h)</span></span></div>
+            <div class="env-row"><span class="env-label">Solar Irradiance</span><span class="env-val mono" id="envSolar">650 W/m²</span></div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- CENTER AREA -->
+      <div class="center-col" id="centerCol">
+        <!-- METRICS BAR -->
+        <div class="metrics-bar" id="metricsBar">
+          <div class="metric"><div class="metric-label">AVG. MOISTURE</div><div class="metric-val mono" id="mMoist">23%</div></div>
+          <div class="metric"><div class="metric-label">WATER FLOW</div><div class="metric-val mono" id="mFlow">18.7 L/min</div></div>
+          <div class="metric"><div class="metric-label">PRESSURE</div><div class="metric-val mono" id="mPressure">1.42 bar</div></div>
+          <div class="metric"><div class="metric-label">EFFICIENCY</div><div class="metric-val mono" id="mEff">92%</div></div>
+          <div class="metric"><div class="metric-label">WATER SAVED</div><div class="metric-val mono" id="mSaved">42%</div></div>
+          <div class="metric"><div class="metric-label">ENERGY USE</div><div class="metric-val mono" id="mEnergy">120 W</div></div>
+        </div>
+
+        <!-- FIELD VISUALIZATION -->
+        <div class="field-wrap" id="fieldWrap">
+          <div class="field-header">
+            <span class="field-title" id="fieldTitle">NORTHERN FIELD TOPOLOGY</span>
+            <span class="badge-live">LIVE</span>
+          </div>
+          <div class="canvas-container" id="canvasContainer">
+            <canvas id="fieldCanvas"></canvas>
+            <div class="map-controls">
+              <button class="map-btn" title="Zoom In">+</button>
+              <button class="map-btn" title="Zoom Out">−</button>
+              <button class="map-btn" title="Layers">⊞</button>
+            </div>
+          </div>
+          <div class="field-legend" id="fieldLegend">
+            <span class="legend-label">LEGEND:</span>
+            <span class="leg-item"><span class="leg-dot pump"></span>Pump</span>
+            <span class="leg-item"><span class="leg-dot junction"></span>Junction</span>
+            <span class="leg-item"><span class="leg-dot valve-open"></span>Valve Open</span>
+            <span class="leg-item"><span class="leg-dot valve-closed"></span>Valve Closed</span>
+            <span class="leg-item"><span class="leg-dot restricted"></span>Restricted</span>
+            <span class="leg-item"><span class="leg-arrow">→</span>Flow Direction</span>
+            <span class="leg-item moisture-scale">MOISTURE SCALE: <span class="scale-bar"></span><span class="scale-labels"><span>DRY</span><span>WET</span></span></span>
+          </div>
+        </div>
+
+        <!-- BOTTOM CHARTS -->
+        <div class="charts-row" id="chartsRow">
+          <div class="chart-card">
+            <div class="chart-hdr"><span class="chart-title" id="chartMoistTitle">MOISTURE PREDICTION – ZONE 8 (CLAY)</span><span class="badge-live">LIVE</span></div>
+            <canvas id="moistureChart"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="chart-hdr"><span class="chart-title">WATER FLOW RATE</span><span class="badge-live">LIVE</span></div>
+            <canvas id="flowChart"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="chart-hdr"><span class="chart-title">PRESSURE MAP</span><span class="badge-live">LIVE</span></div>
+            <canvas id="pressureChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL -->
+      <aside class="panel panel-right" id="panelRight">
+        <section class="card" id="aiFeedCard">
+          <div class="card-hdr"><h3>AI DECISION FEED</h3><span class="badge-live">LIVE</span></div>
+          <div class="feed-list" id="aiFeed"></div>
+        </section>
+        <section class="card" id="pulseCard">
+          <div class="card-hdr"><h3>PULSE MODULATION</h3><span class="badge-live">LIVE</span></div>
+          <div class="pulse-list" id="pulseList"></div>
+        </section>
+        <section class="card" id="healthCard">
+          <div class="card-hdr"><h3>SYSTEM HEALTH</h3><span class="health-badge" id="healthBadge">HEALTHY</span></div>
+          <div class="health-grid" id="healthGrid">
+            <div class="health-row"><span>Active Valves</span><span class="mono" id="hValves">34 / 48</span></div>
+            <div class="health-row"><span>Sensors Online</span><span class="mono" id="hSensors">57 / 60</span></div>
+            <div class="health-row"><span>Pressure Stable</span><span class="mono ok" id="hPressure">✓</span></div>
+            <div class="health-row"><span>Leaks Detected</span><span class="mono" id="hLeaks">0</span></div>
+            <div class="health-row"><span>Blockages</span><span class="mono" id="hBlocks">0</span></div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- ═══ CONTROL BAR ═══ -->
+    <footer id="controlBar">
+      <span class="ctrl-section-label">SIMULATION CONTROLS</span>
+      <button class="ctrl-btn danger" id="clogBtn">🔴 Introduce Clog</button>
+      <button class="ctrl-btn warn" id="leakBtn">💧 Add Leak</button>
+      <div class="ctrl-sep"></div>
+      <button class="ctrl-btn weather-btn" data-weather="rain" id="rainBtn">🌧 Heavy Rain</button>
+      <button class="ctrl-btn weather-btn" data-weather="heatwave" id="heatBtn">☀️ Heatwave</button>
+      <div class="ctrl-sep"></div>
+      <span class="ctrl-section-label">TIME ACCELERATION</span>
+      <div class="speed-group" id="speedGroup">
+        <button class="speed-btn" data-speed="1">1x</button>
+        <button class="speed-btn active" data-speed="3">3x</button>
+        <button class="speed-btn" data-speed="10">10x</button>
+        <button class="speed-btn" data-speed="25">25x</button>
+      </div>
+      <div class="ctrl-sep"></div>
+      <button class="ctrl-btn reset-btn" id="resetBtn">🔄 RESET SIMULATION</button>
+    </footer>
+
+    <!-- TOOLTIP -->
+    <div class="tooltip" id="tooltip"><div class="tt-title"></div><div class="tt-body"></div></div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
